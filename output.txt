@@ -1,0 +1,11 @@
+# Captured 2026-12-14 on Ubuntu 24.04, Python 3.12 (case venv).
+# Command: python poc.py
+[1/3] local listener on 127.0.0.1:36255
+[2/3] calling both tools with loopback URLs
+tools: issue_tdm_reservation, scan_url_for_reservation, verify_c2pa_do_not_train, check_robots_txt, generate_compliant_scraper_config, sign_training_scan, list_known_ai_agents
+scan_url_for_reservation: {'content': [{'type': 'text', 'text': '{\n  "reserved": false,\n  "signals_found": [],\n  "http_headers": {},\n  "html_meta": [],\n  "robots_txt_snippet": "ok",\n  "scanned_at": "2026-12-14T09:29:54.723479+00:00",\n  "url": "http://127.0.0.1:36255/scan"\n}'}], 'isError': False}
+check_robots_txt: {'content': [{'type': 'text', 'text': '{\n  "allowed": true,\n  "agent_name": "ClaudeBot",\n  "robots_txt_url": "http://127.0.0.1:36255/site/robots.txt",\n  "matched_rules": []\n}'}], 'isError': False}
+[3/3] checking the listener
+hits: ['/scan', '/scan', '/robots.txt', '/site/robots.txt']
+PASS: both tools fetched attacker-supplied loopback URLs (SSRF)
+
